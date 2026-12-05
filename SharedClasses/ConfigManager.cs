@@ -151,7 +151,7 @@ namespace vMenuShared
         /// <returns></returns>
         public static bool IsServerDebugModeEnabled()
         {
-            return GetResourceMetadata("vMenu", "server_debug_mode", 0).ToLower() == "true";
+            return GetResourceMetadata(GetCurrentResourceName(), "server_debug_mode", 0).ToLower() == "true";
         }
 
         /// <summary>
@@ -160,7 +160,7 @@ namespace vMenuShared
         /// <returns></returns>
         public static bool IsClientDebugModeEnabled()
         {
-            return GetResourceMetadata("vMenu", "client_debug_mode", 0).ToLower() == "true";
+            return GetResourceMetadata(GetCurrentResourceName(), "client_debug_mode", 0).ToLower() == "true";
         }
 
         #region Get saved locations from the locations.json

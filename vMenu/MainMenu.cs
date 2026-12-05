@@ -318,17 +318,8 @@ namespace vMenuClient
                 }
             }), false);
 
-            if (GetCurrentResourceName() != "vMenu")
-            {
-                MenuController.MainMenu = null;
-                MenuController.DontOpenAnyMenu = true;
-                MenuController.DisableMenuButtons = true;
-                throw new Exception("\n[vMenu] INSTALLATION ERROR!\nThe name of the resource is not valid. Please change the folder name from '" + GetCurrentResourceName() + "' to 'vMenu' (case sensitive)!\n");
-            }
-            else
-            {
-                Tick += OnTick;
-            }
+            // Arroyo: same folder-name check as the server used to have, gone so this runs as Arroyo-vMenu
+            Tick += OnTick;
 
             // Clear all previous pause menu info/brief messages on resource start.
             ClearBrief();
