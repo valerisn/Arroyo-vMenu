@@ -293,7 +293,9 @@ namespace vMenuClient
                         MainMenu.MpPedCustomizationMenu.clothesMenu.Visible ||
                         MainMenu.MpPedCustomizationMenu.tattoosMenu.Visible;
                 }
-                if (!IsMpPedCreatorOpen())
+                // Arroyo: godmode is never allowed now, and without the guard this wrote "not invincible" every frame,
+                // stomping ArroyoCore's character picker which parks the ped invincible
+                if (godmodeAllowed && !IsMpPedCreatorOpen())
                 {
                     SetEntityInvincible(Game.PlayerPed.Handle, MainMenu.PlayerOptionsMenu.PlayerGodMode && godmodeAllowed);
                 }

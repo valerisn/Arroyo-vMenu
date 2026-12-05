@@ -435,6 +435,19 @@ namespace vMenuShared
         public static bool IsAllowed(Permission permission, bool checkAnyway = false) => IsAllowedClient(permission, checkAnyway);
 
         private static readonly Dictionary<Permission, bool> allowedPerms = new();
+
+        // Arroyo: cheats are gone for everyone, aces included. every menu item AND every effect tick already goes
+        // through IsAllowed, so denying here kills both the button and any saved "godmode = true" from an old kvp
+        private static readonly HashSet<Permission> Removed = new()
+        {
+            Permission.POGod, Permission.POInvisible, Permission.POUnlimitedStamina, Permission.POFastRun, Permission.POFastSwim,
+            Permission.POSuperjump, Permission.PONoRagdoll, Permission.PONeverWanted, Permission.POSetWanted, Permission.POIgnored,
+            Permission.POStayInVehicle, Permission.POMaxHealth, Permission.POMaxArmor,
+            Permission.VOGod, Permission.VOInvisible, Permission.VOTorqueMultiplier, Permission.VOPowerMultiplier,
+            Permission.VOInfiniteFuel, Permission.VOBikeSeatbelt,
+            Permission.WPUnlimitedAmmo, Permission.WPNoReload,
+        };
+
         /// <summary>
         /// Private function that handles client side permission requests.
         /// </summary>
@@ -442,6 +455,7 @@ namespace vMenuShared
         /// <returns></returns>
         private static bool IsAllowedClient(Permission permission, bool checkAnyway)
         {
+            if (Removed.Contains(permission)) return false;
             if (ArePermissionsSetup || checkAnyway)
             {
                 var staffPermissionAllowed = (
