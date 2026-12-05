@@ -860,6 +860,24 @@ namespace vMenuClient
                 AddMenu(Menu, menu, button);
             }
 
+            // Arroyo County Settings. the actual features live in ArroyoCore, these buttons just fire its client events
+            {
+                var arroyo = new Menu(Game.Player.Name, "Arroyo County Settings");
+                var hud = new Menu(Game.Player.Name, "HUD");
+                AddMenu(Menu, arroyo, new MenuItem("Arroyo County Settings", "Arroyo County server settings.") { Label = "→→→" });
+                AddMenu(arroyo, hud, new MenuItem("HUD", "Move your HUD around.") { Label = "→→→" });
+
+                var moveHud = new MenuItem("Move HUD Elements", "Drag the speed limit sign, compass, street name and fuel gauge where you want them. Hit ~b~Save~s~ to keep it, ~b~Esc~s~ to back out.");
+                hud.AddMenuItem(moveHud);
+                hud.OnItemSelect += (sender, item, index) =>
+                {
+                    if (item != moveHud) return;
+                    // menu has to go or it sits on top of the HUD you're trying to drag
+                    MenuController.CloseAllMenus();
+                    TriggerEvent("core:hud:edit");
+                };
+            }
+
             // Add misc settings menu.
             {
                 MiscSettingsMenu = new MiscSettings();
